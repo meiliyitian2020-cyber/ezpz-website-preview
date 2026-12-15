@@ -74,9 +74,10 @@ def apply_cookie_review(page):
     # page, where the signed-off product privacy URL is already linked.
     content, start, end = object_span(page, "CONTENT")
     assert set(content) == set(reference["locales"]) == set(LABELS)
+    intros = json.loads((SOURCES / "intro.json").read_text(encoding="utf-8"))
     for lang, data in content.items():
         copy = reference["locales"][lang]
-        data["cookie"] = dict(copy["cookie"], reviewLabel=LABELS[lang])
+        data["cookie"] = dict(copy["cookie"], intro=intros[lang], reviewLabel=LABELS[lang])
         data["policyDescriptions"]["cookies"] = copy["summary"]
     page = page[:start] + json.dumps(content, ensure_ascii=False, indent=2) + page[end:]
     policy = reference["policy"].replace(
@@ -90,7 +91,12 @@ def apply_cookie_review(page):
     state = reference["states"].replace("infriends-preview-cookies", KEY)
     # The reference has no analytics or advertising service connected, as is
     # also the case for Ezpz. The checkbox records only the user's preference.
-    page = replace_once(page, single(page, r"^function showCookies\(\).*$"), state + reference["dialog"])
+    dialog = reference["dialog"]
+    start = dialog.index("${c.intro}")
+    end = dialog.index("</p>", start)
+    dialog = dialog[:start] + "${cookieIntro(t)}" + dialog[end:]
+    reader = (SOURCES / "policy-reader.js").read_text(encoding="utf-8")
+    page = replace_once(page, single(page, r"^function showCookies\(\).*$"), state + reader + dialog)
     page = replace_once(page, single(page, r"^ if\(action==='cookie-save'.*$"), reference["choices"])
     focus = "    if(previous&&previous!==route)$('#main-content').focus({preventScroll:true});"
     page = replace_once(page, focus, focus + "\n    maybePromptCookies();")
@@ -99,15 +105,13 @@ def apply_cookie_review(page):
     mobile_footer = '<div id="download-dock-slot"><div id="mobile-home-downloads" role="region" aria-label="${t.nav.download}">${stores()}</div></div>'
     mobile_settings = '<button type="button" class="mobile-cookie-settings" data-action="cookies">${escape(f.settings)}</button>'
     page = replace_once(page, mobile_footer, mobile_footer[:-6] + mobile_settings + "</div>")
-    # Keep the reference close/reset behavior, including when already on the
-    # policy page, and bring the reader back to the top in the same-route case.
+    # Keep the underlying settings form, including any unsaved checkbox state.
     click = "document.addEventListener('click',event=>{\n"
     page = replace_once(page, click, click + """ const cookiePolicyLink=event.target.closest('.cookie-policy-link');
  if(cookiePolicyLink){
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
-  closeDialog();
-  if(activePage==='policy/cookies'){window.scrollTo({top:0,behavior:'instant'});$('#main-content').focus({preventScroll:true});}
-  else location.hash='/policy/cookies';
+  showCookiePolicy(cookiePolicyLink);
   return;
  }
 """)
@@ -121,6 +125,7 @@ def apply_cookie_review(page):
  .home-mode #download-dock-slot .mobile-cookie-settings{display:inline-block;color:var(--green);font-size:11px;min-height:28px;text-decoration:underline}
 }
 """
+    css += (SOURCES / "policy-reader.css").read_text(encoding="utf-8")
     page = page.replace("</style>", "\n" + css + "</style>", 1)
     return page
 

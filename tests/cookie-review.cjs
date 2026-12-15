@@ -134,10 +134,15 @@ async function verify(browser, url, viewport) {
 
   await scenario('policy from dialog without consent', async (page, to) => {
     await to();
-    await dialog(page).locator('.cookie-policy-link').click();
-    await page.waitForURL(url => url.hash === policyRoute, { waitUntil: 'commit' });
-    await noDialog(page);
-    const article = page.locator('article.cookie-policy-document');
+    const link = dialog(page).locator('.cookie-policy-link');
+    assert.equal(await link.innerText(), '《Cookie 政策》');
+    assert.equal(await link.getAttribute('href'), policyRoute);
+    await page.locator('#analytics-choice').check();
+    await link.click();
+    const reader = page.locator('dialog.cookie-reader[open]');
+    await reader.waitFor();
+    assert.equal(new URL(page.url()).hash, '#/home');
+    const article = reader.locator('article.cookie-policy-document');
     assert.match(await article.innerText(), /Ezpz Cookie Policy/);
     assert.match(await article.innerText(), /August 1st, 2026/);
     assert.equal(await article.locator('section').count(), 11);
@@ -158,12 +163,32 @@ async function verify(browser, url, viewport) {
     const information = article.getByRole('heading', { name: 'More information', exact: true });
     await information.scrollIntoViewIfNeeded();
     assert.ok(await information.evaluate(el => el.getBoundingClientRect().top < innerHeight));
+    await page.keyboard.press('Escape');
+    await link.waitFor();
+    assert.ok(await link.evaluate(el => el === document.activeElement));
+    assert.ok(await page.locator('#analytics-choice').isChecked());
+    assert.deepEqual(await storageState(page), empty);
+    await link.press('Enter');
+    await reader.locator('.close-button').click();
+    await link.waitFor();
+    await link.click();
+    await page.mouse.click(3, 3);
+    await link.waitFor();
+    assert.ok(await page.locator('#analytics-choice').isChecked());
+    await page.keyboard.press('Escape');
+    await noDialog(page);
+    await to(policyRoute);
+    await noDialog(page);
     const policySettings = page.locator('.policy-layout .draft-link [data-action=cookies]');
     await policySettings.scrollIntoViewIfNeeded();
     await policySettings.click();
-    await dialog(page).locator('.cookie-policy-link').click();
+    const position = await page.evaluate(() => scrollY);
+    await link.click();
+    await reader.locator('.close-button').click();
+    await link.waitFor();
+    await page.keyboard.press('Escape');
     await noDialog(page);
-    assert.ok(await page.evaluate(() => scrollY < 4));
+    assert.equal(await page.evaluate(() => scrollY), position);
     await reload(page);
     await noDialog(page);
     await page.goBack({ waitUntil: 'commit' });
@@ -253,8 +278,11 @@ async function verify(browser, url, viewport) {
     await to();
     assert.equal(await page.locator('#analytics-choice').isChecked(), false);
     await dialog(page).locator('.cookie-policy-link').click();
+    await page.locator('dialog.cookie-reader[open] article.cookie-policy-document').waitFor();
+    await page.keyboard.press('Escape');
+    await dialog(page).locator('.cookie-policy-link').waitFor();
+    await page.keyboard.press('Escape');
     await noDialog(page);
-    assert.equal(await page.locator('article.cookie-policy-document').count(), 1);
   }, {
     script: () => Object.defineProperty(window, 'localStorage', { get() { throw new Error('Storage disabled'); } }),
   });

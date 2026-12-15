@@ -1,0 +1,15 @@
+.modal-shell .cookie-policy-link{display:inline;white-space:nowrap;font-size:inherit;color:var(--green);border:0;padding:0;text-underline-offset:3px}
+.cookie-reader{width:min(800px,calc(100% - 32px));max-width:none;max-height:85vh;max-height:85dvh;margin:auto;padding:0;border:0;border-radius:22px;background:var(--cream);color:var(--ink);overflow:hidden}
+.cookie-reader[open]{display:flex;flex-direction:column}
+.cookie-reader::backdrop{background:transparent}
+.cookie-reader .dialog-title{padding:16px clamp(18px,4vw,32px);border-bottom:1px solid var(--line)}
+.cookie-reader .dialog-title h2{font-size:22px}
+.cookie-reader-body{overflow:auto;overscroll-behavior:contain;padding:20px clamp(18px,4vw,32px)}
+.cookie-reader-body:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+.cookie-reader .legal-article{font-size:15px;line-height:1.8}
+.cookie-reader .legal-article h2{font-size:20px}
+.cookie-reader .cookie-policy-table table{display:table;max-width:none}
+@media(max-width:360px){
+ .modal-shell:has(.cookie-policy-link){padding:18px;max-height:calc(100dvh - 28px)}
+ .modal-shell:has(.cookie-policy-link) .dialog-title{gap:10px}
+}

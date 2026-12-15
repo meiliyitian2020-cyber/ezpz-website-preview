@@ -390,6 +390,16 @@ body:not(.home-mode) .download-band .more-downloads{color:var(--green)}
  .mobile-nav-content .mobile-legal{grid-template-columns:1fr}
  .mobile-nav-content .mobile-legal>a{display:block;width:100%}
 }
+
+.cookie-actions{align-items:stretch}.cookie-actions .button{flex:1 1 0;min-height:44px}.cookie-policy-link{text-decoration:underline}
+.cookie-policy-document section{margin:1.75rem 0}.cookie-policy-table{overflow-x:auto;margin:1rem 0}.cookie-policy-table table{width:100%;border-collapse:collapse}.cookie-policy-table th,.cookie-policy-table td{border:1px solid var(--line);padding:.65rem;text-align:left;vertical-align:top}.cookie-policy-table th{background:var(--mint)}
+.cookie-actions .button{min-width:0;white-space:normal}
+.policy-layout:has(.cookie-policy-document)>div{min-width:0}
+.mobile-cookie-settings{display:none}
+@media(max-width:680px){
+ .cookie-policy-table table{min-width:480px}
+ .home-mode #download-dock-slot .mobile-cookie-settings{display:inline-block;color:var(--green);font-size:11px;min-height:28px;text-decoration:underline}
+}
 </style>
 </head>
 <body>
@@ -653,7 +663,7 @@ const CONTENT={
       "privacy": "How information is handled on the platform.",
       "children": "Information about protecting children’s safety and privacy.",
       "bullying": "A proposed home for anti-bullying guidance.",
-      "cookies": "A proposed explanation of cookies and preference controls.",
+      "cookies": "Closing this dialog does not grant consent. This preview does not run analytics, ad trackers or tracking pixels.",
       "community": "A proposed guide to respectful participation.",
       "law": "A proposed entry point for authorized legal requests."
     },
@@ -702,9 +712,10 @@ const CONTENT={
       "analytics": "Optional analytics",
       "analyticsText": "An example control for future measurement. No analytics service is connected.",
       "save": "Save preferences",
-      "reject": "Essential only",
-      "note": "Preferences stay in this browser where local storage is available. Final cookie categories and consent requirements need confirmation.",
-      "saved": "Your preview preferences have been saved."
+      "reject": "Reject optional",
+      "note": "Your choice is saved in this browser for six months from the day you make it. You can change it in Cookie settings at any time.",
+      "saved": "Your preview preferences have been saved.",
+      "reviewLabel": "Draft for legal review"
     }
   },
   "zh": {
@@ -910,7 +921,7 @@ const CONTENT={
       "privacy": "平台如何处理相关信息。",
       "children": "有关儿童安全和隐私保护的信息。",
       "bullying": "拟新增的反欺凌说明入口。",
-      "cookies": "拟新增的 Cookie 说明与偏好控制。",
+      "cookies": "关闭弹窗不会授权。本评审站不运行分析、广告追踪器或追踪像素。",
       "community": "拟新增的尊重参与和社区行为指南。",
       "law": "拟新增的合法授权请求入口。"
     },
@@ -959,9 +970,10 @@ const CONTENT={
       "analytics": "可选分析",
       "analyticsText": "为后续统计预留的交互示例，目前未接入任何分析服务。",
       "save": "保存偏好",
-      "reject": "仅保留必要项",
-      "note": "浏览器允许时，偏好仅保存在当前浏览器。正式 Cookie 类别与同意要求需另行确认。",
-      "saved": "已保存当前预览的偏好设置。"
+      "reject": "拒绝非必要项",
+      "note": "您的选择从实际作出之日起在本浏览器保留六个月，您可随时在 Cookie 设置中更改。",
+      "saved": "已保存当前预览的偏好设置。",
+      "reviewLabel": "法务评审稿"
     }
   },
   "id": {
@@ -1167,7 +1179,7 @@ const CONTENT={
       "privacy": "Cara informasi ditangani oleh platform.",
       "children": "Informasi perlindungan keamanan dan privasi anak.",
       "bullying": "Usulan akses panduan anti-perundungan.",
-      "cookies": "Usulan penjelasan cookie dan pengaturan preferensi.",
+      "cookies": "Menutup dialog tidak memberikan persetujuan. Pratinjau ini tidak menjalankan analitik, pelacak iklan, atau piksel pelacakan.",
       "community": "Usulan panduan partisipasi yang saling menghormati.",
       "law": "Usulan akses permintaan hukum yang sah."
     },
@@ -1216,9 +1228,10 @@ const CONTENT={
       "analytics": "Analitik opsional",
       "analyticsText": "Contoh kontrol untuk pengukuran mendatang. Tidak ada layanan analitik terhubung.",
       "save": "Simpan preferensi",
-      "reject": "Hanya yang penting",
-      "note": "Preferensi disimpan di browser ini jika penyimpanan lokal tersedia. Kategori cookie dan persetujuan final perlu dikonfirmasi.",
-      "saved": "Preferensi pratinjau telah disimpan."
+      "reject": "Tolak yang opsional",
+      "note": "Pilihan disimpan di browser ini selama enam bulan sejak Anda membuatnya. Anda dapat mengubahnya kapan saja di pengaturan cookie.",
+      "saved": "Preferensi pratinjau telah disimpan.",
+      "reviewLabel": "Draf tinjauan hukum"
     }
   },
   "hi": {
@@ -1424,7 +1437,7 @@ const CONTENT={
       "privacy": "प्लेटफ़ॉर्म पर जानकारी कैसे संभाली जाती है।",
       "children": "बच्चों की सुरक्षा और गोपनीयता की जानकारी।",
       "bullying": "उत्पीड़न विरोधी मार्गदर्शन की प्रस्तावित रूपरेखा।",
-      "cookies": "कुकी और प्राथमिकताओं के बारे में प्रस्तावित जानकारी।",
+      "cookies": "डायलॉग बंद करने से सहमति नहीं मिलती। इस पूर्वावलोकन में एनालिटिक्स, विज्ञापन ट्रैकर या ट्रैकिंग पिक्सल नहीं चलते।",
       "community": "सम्मानपूर्वक भागीदारी के प्रस्तावित दिशानिर्देश।",
       "law": "अधिकृत कानूनी अनुरोधों के लिए प्रस्तावित प्रवेश बिंदु।"
     },
@@ -1473,9 +1486,10 @@ const CONTENT={
       "analytics": "वैकल्पिक विश्लेषण",
       "analyticsText": "भविष्य के विश्लेषण के लिए उदाहरण विकल्प। कोई विश्लेषण सेवा नहीं जुड़ी है।",
       "save": "प्राथमिकताएँ सहेजें",
-      "reject": "केवल ज़रूरी",
-      "note": "जहाँ स्थानीय स्टोरेज उपलब्ध है, प्राथमिकताएँ इसी ब्राउज़र में रहेंगी। अंतिम कुकी श्रेणियों और सहमति की आवश्यकताओं की पुष्टि बाकी है।",
-      "saved": "आपकी प्रीव्यू प्राथमिकताएँ सहेज ली गई हैं।"
+      "reject": "गैर-ज़रूरी अस्वीकार करें",
+      "note": "आपकी पसंद चयन की तारीख से छह महीने तक इस ब्राउज़र में सहेजी जाती है। इसे किसी भी समय कुकी सेटिंग में बदलें।",
+      "saved": "आपकी प्रीव्यू प्राथमिकताएँ सहेज ली गई हैं।",
+      "reviewLabel": "कानूनी समीक्षा का मसौदा"
     }
   }
 };
@@ -1836,7 +1850,7 @@ function renderHeader(){const t=data();$('#site-header').innerHTML=`<div class="
 function companyCopy(){return {"en":{"label":"App information"},"zh":{"label":"App 主体信息"},"id":{"label":"Informasi aplikasi"},"hi":{"label":"ऐप की जानकारी"}}[lang];}
 function companyIdentity(){const c=companyCopy();return `<section class="app-identity inner-app-identity" aria-label="${c.label}"><p class="entity-name">HAGO SINGAPORE PTE. LTD.</p><p class="entity-address">30 PASIR PANJANG ROAD #15-31A MAPLETREE BUSINESS CITY SINGAPORE 117440</p></section>`;}
 function legalFooterLinks(){const t=data(),f=t.footer;return `<nav class="footer-links" aria-label="Footer">${['terms','privacy','children'].map(k=>link('policy/'+k,escape(f[k]))).join('')}${link('safety',escape(t.nav.safety))}${link('help',escape(t.nav.help))}<button type="button" data-action="cookies">${escape(f.settings)}</button></nav>`;}
-function renderFooter(){const t=data(),f=t.footer;if(activePage==='home'){$('#site-footer').innerHTML=`${companyIdentity()}<div class="wrap compact-footer"><span>${f.copyright}</span>${legalFooterLinks()}</div><div id="download-dock-slot"><div id="mobile-home-downloads" role="region" aria-label="${t.nav.download}">${stores()}</div></div>`;return;}$('#site-footer').innerHTML=`<div class="wrap"><div class="footer-grid"><div class="footer-brand">${link('home',img('brand-logo.svg','Ezpz'))}<p>${f.tagline}</p></div><div class="footer-col"><strong>${f.explore}</strong>${link('home',t.nav.home)}${link('about',t.nav.about)}${link('home?section=download',t.nav.download)}${external(LINKS.recharge,t.nav.recharge)}</div><div class="footer-col"><strong>${f.support}</strong>${link('help',t.nav.help)}${link('contact',t.nav.contact)}</div><div class="footer-col"><strong>${f.rules}</strong>${['terms','privacy','children','community','bullying','cookies','law'].map(k=>link(k==='law'?'law-enforcement':'policy/'+k,escape(f[k]))).join('')}</div></div>${companyIdentity()}<div class="footer-bottom"><span class="copyright">${f.copyright}</span>${legalFooterLinks()}</div></div>`;}
+function renderFooter(){const t=data(),f=t.footer;if(activePage==='home'){$('#site-footer').innerHTML=`${companyIdentity()}<div class="wrap compact-footer"><span>${f.copyright}</span>${legalFooterLinks()}</div><div id="download-dock-slot"><div id="mobile-home-downloads" role="region" aria-label="${t.nav.download}">${stores()}</div><button type="button" class="mobile-cookie-settings" data-action="cookies">${escape(f.settings)}</button></div>`;return;}$('#site-footer').innerHTML=`<div class="wrap"><div class="footer-grid"><div class="footer-brand">${link('home',img('brand-logo.svg','Ezpz'))}<p>${f.tagline}</p></div><div class="footer-col"><strong>${f.explore}</strong>${link('home',t.nav.home)}${link('about',t.nav.about)}${link('home?section=download',t.nav.download)}${external(LINKS.recharge,t.nav.recharge)}</div><div class="footer-col"><strong>${f.support}</strong>${link('help',t.nav.help)}${link('contact',t.nav.contact)}</div><div class="footer-col"><strong>${f.rules}</strong>${['terms','privacy','children','community','bullying','cookies','law'].map(k=>link(k==='law'?'law-enforcement':'policy/'+k,escape(f[k]))).join('')}</div></div>${companyIdentity()}<div class="footer-bottom"><span class="copyright">${f.copyright}</span>${legalFooterLinks()}</div></div>`;}
 function sceneBackground(){return `<div class="scene-backdrop" aria-hidden="true"><i></i><svg viewBox="0 0 720 420" fill="none"><defs><radialGradient id="scene-glow"><stop stop-color="#c3d9c7" stop-opacity=".4"/><stop offset="1" stop-color="#eecbb8" stop-opacity="0"/></radialGradient></defs><ellipse cx="570" cy="270" rx="260" ry="220" fill="url(#scene-glow)"/><g fill="var(--scene-line)" opacity=".25"><path d="m585 75 7 13-7 13-7-13zM320 340l5 10-5 10-5-10zM660 350l4 8-4 8-4-8z"/></g></svg></div>`;}
 function ambient(){return '<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>';}
 function heroVideoPlaceholder(){return `<div class="hero-media-video"><div class="hero-video-stage"><picture><source media="(max-width:680px)" srcset="assets/placeholder-hero-mobile.svg"><img class="hero-loop-freeze" src="assets/placeholder-hero-desktop.svg" alt="首屏素材待替换 / Hero placeholder" loading="eager" decoding="async"></picture></div><button type="button" class="hero-play-fallback" data-action="start-hero-video" hidden aria-label="${lang==='zh'?'播放视频':lang==='hi'?'वीडियो चलाएँ':'Play video'}">${icon('video')}<span>${lang==='zh'?'播放视频':lang==='hi'?'वीडियो चलाएँ':'Play video'}</span></button></div>`;}
@@ -1927,7 +1941,8 @@ function renderFaq(){const t=data(),q=searchQuery.trim().toLocaleLowerCase();con
 const policyKeys=['terms','privacy','children','community','bullying','cookies','law'];
 function safetyPage(){const t=data(),s=t.safety;return intro(s.title,s.intro,s.eyebrow)+`<section class="page-body"><div class="wrap"><div class="safety-intro"><h2>${s.heading}</h2><p>${s.description}</p></div><div class="policy-list">${policyKeys.map((key,i)=>link(key==='law'?'law-enforcement':'policy/'+key,`<span class="policy-icon">${icon({terms:'file',privacy:'lock',children:'shield',community:'people',bullying:'heart',cookies:'cookie',law:'law'}[key])}</span><div><h3>${t.footer[key]}</h3><p>${t.policyDescriptions[key]}</p></div><span class="status-label ${i>2?'draft-status':''}">${i<3?s.current:s.draft}</span>${icon('arrow')}`,'policy-row')).join('')}</div></div></section>`;}
 function contactPage(){const t=data(),c=t.contact;return intro(c.title,c.intro,c.eyebrow)+`<section class="page-body"><div class="wrap contact-layout"><div><article class="contact-choice">${icon('help')}<h2>${c.supportTitle}</h2><p>${c.supportText}</p>${link('help',c.supportAction+icon('arrow'),'text-link')}<p><a class="text-link" href="mailto:${escape(LINKS.email)}">${escape(LINKS.email)}${icon('mail')}</a></p></article><article class="contact-choice">${icon('people')}<h2>${c.businessTitle}</h2><p>${c.businessText}</p></article></div><div class="form-panel"><h2>${c.formTitle}</h2><p>${c.formIntro}</p><div id="form-result" role="status" aria-live="polite"></div><form id="contact-form"><div class="form-grid"><label class="field"><span>${c.name} *</span><input name="name" autocomplete="name" required maxlength="100"></label><label class="field"><span>${c.email} *</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label></div><label class="field"><span>${c.topic}</span><select name="topic">${c.topics.map((topic,i)=>`<option value="${i}">${topic}</option>`).join('')}</select></label><label class="field"><span>${c.message} *</span><textarea name="message" required minlength="10" maxlength="2000" placeholder="${escape(c.placeholder)}"></textarea></label><label class="form-disclaimer"><input name="consent" type="checkbox" required><span>${c.consent} ${link('policy/privacy',data().footer.privacy)}</span></label><button type="submit" class="button">${c.submit}${icon('arrow')}</button></form></div></div></section>`;}
-function policyPage(key){const t=data(),p=t.policy;const current=['terms','privacy','children'].includes(key);const title=t.footer[key]||t.footer.terms;const body=current?`<p class="note">${p.sourceNote}</p><article class="legal-article" lang="en">${POLICIES[key]}</article><p class="draft-link">${external(LINKS[key],p.official+icon('arrow'),'text-link')}</p>`:`<p class="note">${p.draftNote}</p><h2 class="outline-heading">${p.outline}</h2><div class="outline-sections">${(OUTLINES[key]?.[lang]||OUTLINES[key]?.en||[]).map(([heading,text],i)=>`<section><h2>0${i+1}. ${heading}</h2><p>${text}</p></section>`).join('')}</div>${key==='cookies'?`<p class="draft-link"><button class="button secondary" data-action="cookies">${t.footer.settings}${icon('cookie')}</button></p>`:''}`;return intro(title,t.policyDescriptions[key],current?p.source:p.draftLabel)+`<section class="page-body"><div class="wrap policy-layout"><nav class="policy-nav" aria-label="Policies">${policyKeys.map(k=>link(k==='law'?'law-enforcement':'policy/'+k,t.footer[k],key===k?'active':'')).join('')}</nav><div>${body}<p style="margin-top:40px">${link('safety',p.back+icon('arrow'),'text-link')}</p></div></div></section>`;}
+const COOKIE_REVIEW_DOCUMENT="<article class=\"legal-article cookie-policy-document\" lang=\"en\"><p><strong>Ezpz Cookie Policy</strong></p><p>Last updated: August 1st, 2026</p><p class=\"note\">Draft for legal review. The tables contain template examples, not an inventory of cookies or services active on this preview.</p><section><h2>About this Policy</h2><p>Ezpz understands that your privacy is important to you and is committed to being transparent about the technologies it uses. This Cookie Policy explains how HAGO SINGAPORE PTE. LTD., (“Ezpz”, “we”, “us” or “our”) uses cookies and similar technologies in connection with Ezpz websites and browser-based services that link to this Cookie Policy (collectively, the “Services”). This Cookie Policy applies to the Services and should be read together with our <a href=\"#/policy/privacy\">Privacy Policy</a>, which explains who is responsible for your personal data, how we process it and your data protection rights. Information about data processing in our mobile applications is also provided in the Privacy Policy. Where required by law, optional cookies are disabled unless you enable the relevant category through Cookie Settings. The tables below explain the cookies we use and their purposes.</p></section><section><h2>Cookies and similar technologies</h2><p>Cookies are small text files that may be placed on your device when you interact with the Services. They enable the Services to recognize your device or browser and remember information about your interactions, such as your login status, language and other preferences. Cookies help us operate, protect, understand and improve the Services, including by enabling certain functionality, personalizing your experience and helping us provide a safer and more reliable service. We also use third-party cookies, which originate from a domain different from the one you are currently visiting. Similar technologies may include tags, pixels, web beacons and local storage. For simplicity, we refer to cookies and similar technologies collectively as “cookies” in this Cookie Policy.</p></section><section><h2>Cookies set by Ezpz</h2><p>The following tables describe cookies set and controlled by Ezpz, grouped according to their purposes.</p></section><section><h2>Essential cookies</h2><p>These cookies are necessary for core website functions, such as applying your privacy choices, security, sign-in and services you request. They always need to be on, but we use them only where they are objectively necessary.</p><div class=\"cookie-policy-table\" tabindex=\"0\" role=\"region\" aria-label=\"Cookie examples\"><table><thead><tr><th scope=\"col\">Example cookies</th><th scope=\"col\">Purpose</th><th scope=\"col\">Expires</th></tr></thead><tbody><tr><td>CookieConsent; privacyStatus</td><td>Stores and applies your cookie choices and prevents the consent request being shown repeatedly.</td><td>Until the choice expires, is changed or is deleted.</td></tr><tr><td>tid;</td><td>Authenticates user sessions, maintains sign-in status and enables access to services and features that require authentication.</td><td>For the session or until the relevant credential expires.</td></tr><tr><td>g_state;</td><td>Completes or protects a sign-in or OAuth flow initiated by the user.</td><td>For the sign-in session or until the relevant credential expires.</td></tr><tr><td>PAY_USER_DEVICE_TOKEN</td><td>Stores a payment device token to support device verification during payment password authentication.</td><td>Until the choice expires, is changed or is deleted.</td></tr><tr><td>deviceId; RESELLER_DEVICEID</td><td>Recognises the device for website security or a reseller or account workflow requested by the user.</td><td>For the session or for the period needed to protect and complete the relevant workflow.</td></tr></tbody></table></div></section><section><h2>Functional cookies</h2><p>These Cookies let us operate the Service in accordance with the choices you make. These cookies permit us to &quot;remember&quot; you in-between visits. For instance, we will recognize your user name and remember how you customized websites and services, for example by adjusting text size, fonts, languages and other parts of web pages that are alterable, and provide you with the same customizations during future visits. Depending on their purposes, these cookies can be optional or mandatory.</p><div class=\"cookie-policy-table\" tabindex=\"0\" role=\"region\" aria-label=\"Cookie examples\"><table><thead><tr><th scope=\"col\">Example cookies</th><th scope=\"col\">Purpose</th><th scope=\"col\">Expires</th></tr></thead><tbody><tr><td>-psw</td><td>Remembers access to a password-protected room upon the user’s request.</td><td>For the session or until the access credential expires.</td></tr><tr><td>lang (mandatory);</td><td>Remembers the language you select and supports language redirection.</td><td>Until the preference changes, is deleted or browser storage is cleared.</td></tr></tbody></table></div></section><section><h2>Analytics cookies (optional)</h2><p>These cookies help us understand how visitors use the Websites, measure performance and improve our services.</p><div class=\"cookie-policy-table\" tabindex=\"0\" role=\"region\" aria-label=\"Cookie examples\"><table><thead><tr><th scope=\"col\">Example cookies</th><th scope=\"col\">Purpose</th><th scope=\"col\">Expires</th></tr></thead><tbody><tr><td>userId; IDB_MANAGER_DB / IDB_MANAGER_STORE</td><td>Measures website usage and temporarily caches logs before reporting.</td><td>For the browser session or until the cached logs are reported or deleted.</td></tr><tr><td>FrontHiveSessionId; FrontHiveSessionLoadCount</td><td>Groups analytics events within the same session and records page load counts to help diagnose technical issues.</td><td>For the duration of the page session.</td></tr></tbody></table></div></section><section><h2>Video player cookies (mandatory)</h2><p>These cookies remember video and subtitle settings and help the website select an appropriate streaming quality. They are always on.</p><div class=\"cookie-policy-table\" tabindex=\"0\" role=\"region\" aria-label=\"Cookie examples\"><table><thead><tr><th scope=\"col\">Example cookies</th><th scope=\"col\">Purpose</th><th scope=\"col\">Expires</th></tr></thead><tbody><tr><td>videojs-vhs</td><td>Remembers subtitle-display settings and helps select an appropriate initial streaming quality.</td><td>Until the preference changes, the item is deleted or browser storage is cleared.</td></tr></tbody></table></div></section><section><h2>Cookies Used by Third Parties</h2><p>In some circumstances, we may work with third parties to provide the Services. In addition, a third-party may use its cookies to collect information about your activities.</p><div class=\"cookie-policy-table\" tabindex=\"0\" role=\"region\" aria-label=\"Cookie examples\"><table><thead><tr><th scope=\"col\">Provider</th><th scope=\"col\">Example cookies</th><th scope=\"col\">Purpose</th><th scope=\"col\">Category</th><th scope=\"col\">Expires</th></tr></thead><tbody><tr><td>Google Identity Services (<a href=\"https://policies.google.com/privacy?hl=en-US\" target=\"_blank\" rel=\"noopener noreferrer\">https://policies.google.com/privacy?hl=en-US</a>)</td><td>g_state;</td><td>Completes or protects a sign-in or OAuth flow initiated by the user.</td><td>Essential</td><td>For the sign-in session or until the relevant credential expires.</td></tr><tr><td>Google Analytics (<a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noopener noreferrer\">https://policies.google.com/technologies/partner-sites</a>)</td><td>_ga; _ga_&lt;measurement-id&gt;; _gid</td><td>Distinguishes users and sessions and measures use of the Websites.</td><td>Analytics</td><td>_ga and _ga_&lt;measurement-id&gt;: up to 13 months; _gid: up to 24 hours.</td></tr><tr><td>Sentry (Functional Software, Inc.) (<a href=\"https://sentry.io/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">https://sentry.io/privacy/</a>)</td><td>sentry_previous_trace</td><td>Stores trace information from previous pages to link performance monitoring and error tracking across page navigations.</td><td>Advertising &amp; attribution</td><td>For the duration of the page session.</td></tr></tbody></table></div></section><section><h2>Managing Cookie Preferences</h2><p>You can accept, refuse or change your optional cookie choices using the Cookie Settings button below.</p><p>You may be able to refuse or disable cookies by adjusting your browser settings. Because each browser is different, please consult the instructions provided by your browser. You can take a look at the help section of your web browser or follow the links below to understand your options.</p><ul><li>Google Chrome: <a href=\"https://support.google.com/chrome/answer/95647?hl=en\" target=\"_blank\" rel=\"noopener noreferrer\">https://support.google.com/chrome/answer/95647?hl=en</a></li><li>Safari: <a href=\"https://support.apple.com/guide/safari/manage-cookies-and-website-data-sfri11471/mac\" target=\"_blank\" rel=\"noopener noreferrer\">https://support.apple.com/guide/safari/manage-cookies-and-website-data-sfri11471/mac</a></li><li>Internet Explorer: <a href=\"https://support.microsoft.com/en-us/help/17442/windows-internet-explorer-delete-manage-cookies\" target=\"_blank\" rel=\"noopener noreferrer\">https://support.microsoft.com/en-us/help/17442/windows-internet-explorer-delete-manage-cookies</a></li><li>Edge: <a href=\"https://support.microsoft.com/en-gb/help/4027947/microsoft-edge-delete-cookies\" target=\"_blank\" rel=\"noopener noreferrer\">https://support.microsoft.com/en-gb/help/4027947/microsoft-edge-delete-cookies</a></li><li>Firefox: <a href=\"https://support.mozilla.org/en-US/kb/cookies-information-websites-store-on-your-computer\" target=\"_blank\" rel=\"noopener noreferrer\">https://support.mozilla.org/en-US/kb/cookies-information-websites-store-on-your-computer</a></li></ul><p>Please note that if you choose to refuse, disable, or delete Cookies, some of the functionality of the Platform may no longer be available to you.</p></section><section><h2>Changes and contact</h2><p>We may update this Cookies Policy from time to time. We will notify you of any material changes to this policy through the Platform or other means. The “Last updated” date at the top of this Cookies Policy shows the effective date of such policy changes.</p></section><section><h2>More information</h2><p>For information about the Ezpz entity responsible for your data, your privacy rights and how to contact us, please see our <a href=\"#/policy/privacy\">Privacy Policy</a>.</p></section></article>";
+function policyPage(key){const t=data(),p=t.policy;const current=['terms','privacy','children'].includes(key);const title=t.footer[key]||t.footer.terms;const body=key==='cookies'?COOKIE_REVIEW_DOCUMENT+`<p class="draft-link"><button type="button" class="button secondary" data-action="cookies">${t.footer.settings}${icon('cookie')}</button></p>`:current?`<p class="note">${p.sourceNote}</p><article class="legal-article" lang="en">${POLICIES[key]}</article><p class="draft-link">${external(LINKS[key],p.official+icon('arrow'),'text-link')}</p>`:`<p class="note">${p.draftNote}</p><h2 class="outline-heading">${p.outline}</h2><div class="outline-sections">${(OUTLINES[key]?.[lang]||OUTLINES[key]?.en||[]).map(([heading,text],i)=>`<section><h2>0${i+1}. ${heading}</h2><p>${text}</p></section>`).join('')}</div>`;return intro(title,t.policyDescriptions[key],key==='cookies'?t.cookie.reviewLabel:current?p.source:p.draftLabel)+`<section class="page-body"><div class="wrap policy-layout"><nav class="policy-nav" aria-label="Policies">${policyKeys.map(k=>link(k==='law'?'law-enforcement':'policy/'+k,t.footer[k],key===k?'active':'')).join('')}</nav><div>${body}<p style="margin-top:40px">${link('safety',p.back+icon('arrow'),'text-link')}</p></div></div></section>`;}
 function render(){
   setMobileMenu(false);
 
@@ -1955,16 +1970,51 @@ function render(){
     else if(section&&$('#'+CSS.escape(section)))$('#'+CSS.escape(section)).scrollIntoView({behavior:'auto',block:'start'});
     else window.scrollTo({top:0,behavior:'auto'});
     if(previous&&previous!==route)$('#main-content').focus({preventScroll:true});
+    maybePromptCookies();
   });
 }
 function toast(message){clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').classList.add('show');toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),4000);}
 function closeDialog(){$$('[data-action=more-downloads]').forEach(button=>button.setAttribute('aria-expanded','false'));const root=$('#dialog-root');root.innerHTML='';document.body.style.overflow='';if(lastDialogFocus?.isConnected)lastDialogFocus.focus({preventScroll:true});}
 function openDialog(inner,drawer=false){lastDialogFocus=document.activeElement;$('#dialog-root').innerHTML=`<div class="dialog-backdrop" data-action="backdrop"><section class="${drawer?'review-drawer':'modal-shell'}" role="dialog" aria-modal="true" aria-labelledby="dialog-heading" tabindex="-1">${inner}</section></div>`;document.body.style.overflow='hidden';$('.dialog-backdrop section').focus({preventScroll:true});}
 function closeButton(){return `<button class="close-button" data-action="close-dialog" aria-label="Close dialog">${icon('close')}</button>`;}
-function showCookies(){const c=data().cookie;let saved={};try{saved=JSON.parse(storage.get('ezpz-preview-cookies')||'{}');}catch{}openDialog(`<div class="dialog-title"><h2 id="dialog-heading">${c.title}</h2>${closeButton()}</div><p>${c.intro}</p><div class="cookie-option"><div><strong>${c.essential}</strong><p>${c.essentialText}</p></div><small>${c.always}</small></div><label class="cookie-option"><div><strong>${c.analytics}</strong><p>${c.analyticsText}</p></div><input id="analytics-choice" type="checkbox" ${saved.analytics?'checked':''}></label><p class="modal-note">${c.note}</p><div class="modal-actions"><button class="button secondary" data-action="cookie-reject">${c.reject}</button><button class="button" data-action="cookie-save">${c.save}</button></div>`);}
+const cookieChoiceKey="ezpz-preview-cookies";
+let cookiePromptShown=false;
+function cookieChoiceExpiry(timestamp){
+ const date=new Date(timestamp),day=date.getUTCDate();
+ date.setUTCDate(1);
+ date.setUTCMonth(date.getUTCMonth()+6);
+ const lastDay=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).getUTCDate();
+ date.setUTCDate(Math.min(day,lastDay));
+ return date.getTime();
+}
+function readCookieChoice(now=Date.now()){
+ try{
+  const choice=JSON.parse(storage.get(cookieChoiceKey)||'null');
+  if(typeof choice?.analytics!=='boolean'||typeof choice.updatedAt!=='string')return null;
+  const timestamp=Date.parse(choice.updatedAt);
+  if(!Number.isFinite(timestamp)||timestamp>now||now>=cookieChoiceExpiry(timestamp)){
+   localStorage.removeItem(cookieChoiceKey);
+   return null;
+  }
+  return choice;
+ }catch{return null;}
+}
+function maybePromptCookies(){
+ if(activePage.startsWith('policy/')||activePage==='law-enforcement')return;
+ if(!cookiePromptShown&&!readCookieChoice()&&!$('#dialog-root').firstElementChild)showCookies();
+}
+function showCookies(){cookiePromptShown=true;const t=data(),c=t.cookie,saved=readCookieChoice()||{};openDialog(`<div class="dialog-title"><h2 id="dialog-heading">${c.title}</h2>${closeButton()}</div><p>${c.intro} ${activePage==='policy/cookies'?`<a class="text-link cookie-policy-link" href="#/policy/cookies" data-action="close-dialog">${escape(t.footer.cookies)}</a>`:link('policy/cookies',escape(t.footer.cookies),'text-link cookie-policy-link')}</p><div class="cookie-option"><div><strong>${c.essential}</strong><p>${c.essentialText}</p></div><small>${c.always}</small></div><label class="cookie-option"><div><strong>${c.analytics}</strong><p>${c.analyticsText}</p></div><input id="analytics-choice" type="checkbox" ${saved.analytics?'checked':''}></label><p class="modal-note">${c.note}</p><div class="modal-actions cookie-actions"><button class="button" type="button" data-action="cookie-reject">${c.reject}</button><button class="button" type="button" data-action="cookie-save">${c.save}</button></div>`);}
 document.addEventListener('change',event=>{if(event.target.id==='language'){lang=event.target.value;storage.set('ezpz-preview-language',lang);render();}});
 document.addEventListener('input',event=>{if(event.target.id==='faq-search'){searchQuery=event.target.value;renderFaq();}});
 document.addEventListener('click',event=>{
+ const cookiePolicyLink=event.target.closest('.cookie-policy-link');
+ if(cookiePolicyLink){
+  event.preventDefault();
+  closeDialog();
+  if(activePage==='policy/cookies'){window.scrollTo({top:0,behavior:'instant'});$('#main-content').focus({preventScroll:true});}
+  else location.hash='/policy/cookies';
+  return;
+ }
  const anchor=event.target.closest('a[href]');if(anchor?.getAttribute('href')==='#/home?section=download'){event.preventDefault();setMobileMenu(false);showDownload();return;}
  const dot=event.target.closest('[data-slide]');if(dot){setHomeSlide(Number(dot.dataset.slide));return;}
  if(activePage==='home'&&anchor?.getAttribute('href')==='#/home'){event.preventDefault();setHomeSlide(0);setMobileMenu(false);return;}
@@ -1978,7 +2028,7 @@ document.addEventListener('click',event=>{
  if(action==='preview-download'){const key=event.target.closest('[data-channel]').dataset.channel;const destination=LINKS[key];if(destination){window.open(destination,'_blank','noopener,noreferrer');}else{toast(PRODUCT_COPY[lang].pending);}return;}
  if(action==='close-dialog'||(action==='backdrop'&&event.target.classList.contains('dialog-backdrop'))){closeDialog();return;}
  if(action==='cookies'){showCookies();return;}
- if(action==='cookie-save'||action==='cookie-reject'){storage.set('ezpz-preview-cookies',JSON.stringify({analytics:action==='cookie-save'&&$('#analytics-choice').checked,updatedAt:new Date().toISOString()}));closeDialog();toast(data().cookie.saved);return;}
+ if(action==='cookie-save'||action==='cookie-reject'){storage.set(cookieChoiceKey,JSON.stringify({analytics:action==='cookie-save'&&$('#analytics-choice').checked,updatedAt:new Date().toISOString()}));closeDialog();toast(data().cookie.saved);return;}
  if(event.target.closest('#form-again')){render();return;}
  if(event.target.closest('#mobile-nav a'))setMobileMenu(false);
 });

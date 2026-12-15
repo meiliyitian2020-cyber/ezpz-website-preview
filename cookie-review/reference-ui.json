@@ -1,0 +1,76 @@
+{
+  "policy": "function policyPage(key){const t=data(),p=t.policy;const current=['terms','privacy','children'].includes(key);const title=t.footer[key]||t.footer.terms;const body=key==='cookies'?COOKIE_REVIEW_DOCUMENT+`<p class=\"draft-link\"><button type=\"button\" class=\"button secondary\" data-action=\"cookies\">${t.footer.settings}${icon('cookie')}</button></p>`:current?`<p class=\"note\">${p.sourceNote}</p><article class=\"legal-article\" lang=\"en\">${POLICIES[key]}</article><p class=\"draft-link\">${external(LINKS[key],p.official+icon('arrow'),'text-link')}</p>`:`<p class=\"note\">${p.draftNote}</p><h2 class=\"outline-heading\">${p.outline}</h2><div class=\"outline-sections\">${(OUTLINES[key]?.[lang]||OUTLINES[key]?.en||[]).map(([heading,text],i)=>`<section><h2>0${i+1}. ${heading}</h2><p>${text}</p></section>`).join('')}</div>${key==='cookies'?`<p class=\"draft-link\"><button class=\"button secondary\" data-action=\"cookies\">${t.footer.settings}${icon('cookie')}</button></p>`:''}`;return intro(title,t.policyDescriptions[key],current?p.source:p.draftLabel)+`<section class=\"page-body\"><div class=\"wrap policy-layout\"><nav class=\"policy-nav\" aria-label=\"Policies\">${policyKeys.map(k=>link(k==='law'?'law-enforcement':'policy/'+k,t.footer[k],key===k?'active':'')).join('')}</nav><div>${body}<p style=\"margin-top:40px\">${link('safety',p.back+icon('arrow'),'text-link')}</p></div></div></section>`;}",
+  "dialog": "function showCookies(){cookiePromptShown=true;const t=data(),c=t.cookie,saved=readCookieChoice()||{};openDialog(`<div class=\"dialog-title\"><h2 id=\"dialog-heading\">${c.title}</h2>${closeButton()}</div><p>${c.intro} ${activePage==='policy/cookies'?`<a class=\"text-link cookie-policy-link\" href=\"#/policy/cookies\" data-action=\"close-dialog\">${escape(t.footer.cookies)}</a>`:link('policy/cookies',escape(t.footer.cookies),'text-link cookie-policy-link')}</p><div class=\"cookie-option\"><div><strong>${c.essential}</strong><p>${c.essentialText}</p></div><small>${c.always}</small></div><label class=\"cookie-option\"><div><strong>${c.analytics}</strong><p>${c.analyticsText}</p></div><input id=\"analytics-choice\" type=\"checkbox\" ${saved.analytics?'checked':''}></label><p class=\"modal-note\">${c.note}</p><div class=\"modal-actions cookie-actions\"><button class=\"button\" type=\"button\" data-action=\"cookie-reject\">${c.reject}</button><button class=\"button\" type=\"button\" data-action=\"cookie-save\">${c.save}</button></div>`);}",
+  "states": "const cookieChoiceKey=\"infriends-preview-cookies\";\nlet cookiePromptShown=false;\nfunction cookieChoiceExpiry(timestamp){\n const date=new Date(timestamp),day=date.getUTCDate();\n date.setUTCDate(1);\n date.setUTCMonth(date.getUTCMonth()+6);\n const lastDay=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).getUTCDate();\n date.setUTCDate(Math.min(day,lastDay));\n return date.getTime();\n}\nfunction readCookieChoice(now=Date.now()){\n try{\n  const choice=JSON.parse(storage.get(cookieChoiceKey)||'null');\n  if(typeof choice?.analytics!=='boolean'||typeof choice.updatedAt!=='string')return null;\n  const timestamp=Date.parse(choice.updatedAt);\n  if(!Number.isFinite(timestamp)||timestamp>now||now>=cookieChoiceExpiry(timestamp)){\n   localStorage.removeItem(cookieChoiceKey);\n   return null;\n  }\n  return choice;\n }catch{return null;}\n}\nfunction maybePromptCookies(){\n if(activePage.startsWith('policy/')||activePage==='law-enforcement')return;\n if(!cookiePromptShown&&!readCookieChoice()&&!$('#dialog-root').firstElementChild)showCookies();\n}\n",
+  "choices": " if(action==='cookie-save'||action==='cookie-reject'){storage.set(cookieChoiceKey,JSON.stringify({analytics:action==='cookie-save'&&$('#analytics-choice').checked,updatedAt:new Date().toISOString()}));closeDialog();toast(data().cookie.saved);return;}",
+  "css": [
+    ".cookie-actions{align-items:stretch}.cookie-actions .button{flex:1 1 0;min-height:44px}.cookie-policy-link{text-decoration:underline}",
+    ".cookie-policy-document section{margin:1.75rem 0}.cookie-policy-table{overflow-x:auto;margin:1rem 0}.cookie-policy-table table{width:100%;border-collapse:collapse}.cookie-policy-table th,.cookie-policy-table td{border:1px solid #d9d2e2;padding:.65rem;text-align:left;vertical-align:top}.cookie-policy-table th{background:#f4effa}"
+  ],
+  "locales": {
+    "en": {
+      "cookie": {
+        "title": "Your cookie preferences",
+        "intro": "Choose your preferences for this preview. It contains no analytics or advertising trackers.",
+        "essential": "Essential preferences",
+        "essentialText": "Remember the language and the preferences you choose.",
+        "always": "Always available",
+        "analytics": "Optional analytics",
+        "analyticsText": "An example control for future measurement. No analytics service is connected.",
+        "save": "Save preferences",
+        "reject": "Reject optional",
+        "note": "Your choice is saved in this browser for six months from the day you make it. You can change it in Cookie settings at any time.",
+        "saved": "Your preview preferences have been saved."
+      },
+      "summary": "Closing this dialog does not grant consent. This preview does not run analytics, ad trackers or tracking pixels."
+    },
+    "zh": {
+      "cookie": {
+        "title": "你的 Cookie 偏好",
+        "intro": "设置当前预览的偏好。本版本不包含分析或广告追踪器。",
+        "essential": "必要偏好",
+        "essentialText": "记住所选的语言和偏好设置。",
+        "always": "始终可用",
+        "analytics": "可选分析",
+        "analyticsText": "为后续统计预留的交互示例，目前未接入任何分析服务。",
+        "save": "保存偏好",
+        "reject": "拒绝非必要项",
+        "note": "您的选择从实际作出之日起在本浏览器保留六个月，您可随时在 Cookie 设置中更改。",
+        "saved": "已保存当前预览的偏好设置。"
+      },
+      "summary": "关闭弹窗不会授权。本评审站不运行分析、广告追踪器或追踪像素。"
+    },
+    "id": {
+      "cookie": {
+        "title": "Preferensi cookie kamu",
+        "intro": "Pilih preferensi untuk pratinjau ini. Tidak ada pelacak analitik atau iklan.",
+        "essential": "Preferensi penting",
+        "essentialText": "Mengingat bahasa dan preferensi yang dipilih.",
+        "always": "Selalu tersedia",
+        "analytics": "Analitik opsional",
+        "analyticsText": "Contoh kontrol untuk pengukuran mendatang. Tidak ada layanan analitik terhubung.",
+        "save": "Simpan preferensi",
+        "reject": "Tolak yang opsional",
+        "note": "Pilihan disimpan di browser ini selama enam bulan sejak Anda membuatnya. Anda dapat mengubahnya kapan saja di pengaturan cookie.",
+        "saved": "Preferensi pratinjau telah disimpan."
+      },
+      "summary": "Menutup dialog tidak memberikan persetujuan. Pratinjau ini tidak menjalankan analitik, pelacak iklan, atau piksel pelacakan."
+    },
+    "hi": {
+      "cookie": {
+        "title": "आपकी कुकी प्राथमिकताएँ",
+        "intro": "इस प्रीव्यू के लिए अपनी प्राथमिकताएँ चुनें। इसमें कोई विश्लेषण या विज्ञापन ट्रैकर नहीं है।",
+        "essential": "ज़रूरी प्राथमिकताएँ",
+        "essentialText": "आपकी चुनी हुई भाषा और प्राथमिकताएँ याद रखता है।",
+        "always": "हमेशा उपलब्ध",
+        "analytics": "वैकल्पिक विश्लेषण",
+        "analyticsText": "भविष्य के विश्लेषण के लिए उदाहरण विकल्प। कोई विश्लेषण सेवा नहीं जुड़ी है।",
+        "save": "प्राथमिकताएँ सहेजें",
+        "reject": "गैर-ज़रूरी अस्वीकार करें",
+        "note": "आपकी पसंद चयन की तारीख से छह महीने तक इस ब्राउज़र में सहेजी जाती है। इसे किसी भी समय कुकी सेटिंग में बदलें।",
+        "saved": "आपकी प्रीव्यू प्राथमिकताएँ सहेज ली गई हैं।"
+      },
+      "summary": "डायलॉग बंद करने से सहमति नहीं मिलती। इस पूर्वावलोकन में एनालिटिक्स, विज्ञापन ट्रैकर या ट्रैकिंग पिक्सल नहीं चलते।"
+    }
+  }
+}

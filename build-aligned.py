@@ -44,7 +44,7 @@ def placeholder(name,w,h,label):
  text=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><rect width="{w}" height="{h}" fill="#f4e8de"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="{max(42,round(w*.025))}" fill="#8e7a6a">{label}</text></svg>'
  (assets/name).write_text(text,'utf-8');return 'assets/'+name
 for i,s in enumerate(reference['en']['home']['scenes'],1):asset_map[s['image']]=placeholder('placeholder-scene-'+str(i)+'.svg',720,1280,'功能素材待替换 / Feature '+str(i))
-asset_map['p1_youngs-38ed979a0c.png']=asset_map['ezpz-about-42eb8eef.png']
+asset_map['p1_youngs-38ed979a0c.png']=asset_map['ezpz-about-3c215719.png']
 placeholder('placeholder-hero-desktop.svg',1600,900,'首屏素材待替换 / Hero')
 placeholder('placeholder-hero-mobile.svg',900,1600,'首屏素材待替换 / Hero')
 Image.open(root/'brand/ios-original.png').resize((64,64)).save(assets/'ezpz-favicon.png')
@@ -84,6 +84,7 @@ assert [paint['TOKEN'].sub('<color>',x) for x in re.findall(r'<style[^>]*>(.*?)<
 assert len(content['en']['home']['scenes'])==5
 assert [s['id'] for s in content['en']['home']['scenes']]==[s['id'] for s in reference['en']['home']['scenes']]
 page=page.replace('</style>',(root/'navigation-spacing.css').read_text('utf-8')+'</style>',1)
+page=page.replace("'Friends on Ezpz'","{zh:'戴着耳机玩手机游戏的年轻人',en:'A young man playing a mobile game with headphones on',id:'Seorang pemuda bermain gim di ponsel sambil memakai headphone',hi:'हेडफ़ोन लगाकर मोबाइल पर गेम खेलता एक युवक'}[lang]")
 page=page.replace('</style>',(root/'about-art.css').read_text('utf-8')+'</style>',1)
 (out/'index.html').write_text(page,'utf-8');(out/'404.html').write_text(page,'utf-8')
 (out/'.nojekyll').write_text('','utf-8');(out/'robots.txt').write_text('User-agent: *\nDisallow: /\n','utf-8')

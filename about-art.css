@@ -1,2 +1,2 @@
 .about-grid .about-art{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
-.about-grid .about-art img{object-fit:contain;object-position:center;background:transparent;border:0;box-shadow:none;border-radius:0}
+.about-grid .about-art img{aspect-ratio:137/126;max-width:calc(400px * 137 / 126);margin-inline:auto;object-fit:contain;object-position:center;background:transparent;border:0;box-shadow:none;border-radius:clamp(16px,2vw,28px)}

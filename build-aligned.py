@@ -83,6 +83,7 @@ page=page.replace('INFRIENDS_ALIGNMENT','EZPZ_ALIGNMENT')
 assert [paint['TOKEN'].sub('<color>',x) for x in re.findall(r'<style[^>]*>(.*?)</style>',source,re.S)]==[paint['TOKEN'].sub('<color>',x) for x in re.findall(r'<style[^>]*>(.*?)</style>',page,re.S)]
 assert len(content['en']['home']['scenes'])==5
 assert [s['id'] for s in content['en']['home']['scenes']]==[s['id'] for s in reference['en']['home']['scenes']]
+page=page.replace('</style>',(root/'navigation-spacing.css').read_text('utf-8')+'</style>',1)
 (out/'index.html').write_text(page,'utf-8');(out/'404.html').write_text(page,'utf-8')
 (out/'.nojekyll').write_text('','utf-8');(out/'robots.txt').write_text('User-agent: *\nDisallow: /\n','utf-8')
 (root/'check-script.js').write_text('\n'.join(re.findall(r'<script[^>]*>(.*?)</script>',page,re.S)),'utf-8')

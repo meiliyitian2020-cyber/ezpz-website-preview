@@ -1,0 +1,13 @@
+@media(min-width:681px) and (max-width:900px){
+ .home-mode:is(:lang(en),:lang(id)) .header-inner{--nav-gap:clamp(10px,10vw - 65px,18px);gap:var(--nav-gap)}
+ .home-mode:is(:lang(en),:lang(id)) .desktop-nav{gap:min(16px,var(--nav-gap))}
+ .home-mode:lang(id) .desktop-nav a{white-space:normal;text-align:center;text-wrap:balance}
+}
+@media(max-width:680px){
+ .screen-nav{justify-content:safe center}
+ .home-mode #site-header .language{width:auto;max-width:none;flex:none}
+}
+@media(max-width:360px){
+ .home-mode #site-header .header-inner{width:calc(100% - 16px)}
+ .home-mode #site-header .header-tools .recharge{padding-inline:6px}
+}

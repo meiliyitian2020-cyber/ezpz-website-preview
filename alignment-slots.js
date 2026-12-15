@@ -1,4 +1,4 @@
-// Keep source text slots and navigation widths fixed when product copy changes.
+// Reserve text slots while letting navigation buttons size to their rendered labels.
 function alignProductSlots(){
  const reference=ALIGN_REFERENCE[lang];if(!reference)return;
  const issues=[];
@@ -20,15 +20,6 @@ function alignProductSlots(){
   reserve($('#hello h1'),reference.home.title);reserve($('#hello .hero-description'),reference.home.description);
   reference.home.scenes.forEach(s=>{
    reserve($('#'+s.id+' .scene-copy h2'),s.title);reserve($('#'+s.id+' .scene-copy>p'),s.description);
-  });
-  const referenceLabels=[reference.nav.home,...reference.home.scenes.map(s=>s.title)];
-  $$('.screen-nav button').forEach((button,i)=>{
-   button.style.removeProperty('width');button.style.removeProperty('min-width');
-   const probe=button.cloneNode(true);$('span',probe).textContent=referenceLabels[i];
-   probe.setAttribute('aria-hidden','true');probe.inert=true;
-   Object.assign(probe.style,{position:'fixed',left:'0',top:'-99999px',width:'auto',visibility:'hidden',pointerEvents:'none'});
-   button.parentElement.appendChild(probe);const width=probe.getBoundingClientRect().width;probe.remove();
-   button.style.width=width+'px';button.style.minWidth=width+'px';
   });
   fitMobileHome(true);
  }else{

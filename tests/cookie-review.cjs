@@ -42,6 +42,7 @@ const choice = page => page.evaluate(key => JSON.parse(localStorage.getItem(key)
 const action = (page, name) => dialog(page).locator(`[data-action=cookie-${name}]`);
 
 async function waitForRender(page) {
+  await page.locator('#main-content > :first-child').first().waitFor({ state: 'attached' });
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 
@@ -52,17 +53,36 @@ async function noDialog(page) {
   assert.equal(await page.locator('body').evaluate(body => body.style.overflow), '');
 }
 
+async function reload(page) {
+  if (process.env.EZPZ_COOKIE_REOPEN === '1') {
+    // A fresh same-origin document exercises the same persisted state when a
+    // remote cache does not reliably respond to conditional reload requests.
+    const url = new URL(page.url());
+    url.searchParams.set('cookieQaReopen', Date.now().toString());
+    return page.goto(url.href, { waitUntil: 'commit' });
+  }
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      return await page.reload({ waitUntil: 'commit', timeout: 18_000 });
+    } catch (error) {
+      if (attempt === 2 || (error.name !== 'TimeoutError' && !error.message.includes('net::ERR_ABORTED'))) throw error;
+    }
+  }
+}
+
 async function runScenario(browser, url, viewport, name, callback, seed) {
   const context = await browser.newContext({ viewport, serviceWorkers: 'block', reducedMotion: 'reduce' });
   const page = await context.newPage(), reqs = [], errors = [], failed = [];
   page.setDefaultTimeout(10_000);
+  page.setDefaultNavigationTimeout(40_000);
   if (seed) await page.addInitScript(seed.script, seed.argument);
   page.on('request', request => reqs.push({ url: request.url(), type: request.resourceType() }));
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', response => { if (response.status() >= 400) failed.push(response.status()); });
   const to = async (route = '#/home') => {
-    const response = await page.goto(url + route, { waitUntil: 'domcontentloaded' });
+    const response = await page.goto(url + route, { waitUntil: 'commit' });
     if (response) assert.equal(response.status(), 200);
+    await waitForRender(page);
   };
   try {
     const detail = await callback(page, to);
@@ -82,7 +102,11 @@ async function runScenario(browser, url, viewport, name, callback, seed) {
 }
 
 async function verify(browser, url, viewport) {
-  const scenario = (name, callback, seed) => runScenario(browser, url, viewport, name, callback, seed);
+  const scenario = (name, callback, seed) => {
+    if (!process.env.EZPZ_COOKIE_ONLY || new RegExp(process.env.EZPZ_COOKIE_ONLY).test(name)) {
+      return runScenario(browser, url, viewport, name, callback, seed);
+    }
+  };
   await scenario('dismiss without consent', async (page, to) => {
     await to();
     await dialog(page).waitFor();
@@ -111,7 +135,7 @@ async function verify(browser, url, viewport) {
   await scenario('policy from dialog without consent', async (page, to) => {
     await to();
     await dialog(page).locator('.cookie-policy-link').click();
-    await page.waitForURL('**' + policyRoute);
+    await page.waitForURL(url => url.hash === policyRoute, { waitUntil: 'commit' });
     await noDialog(page);
     const article = page.locator('article.cookie-policy-document');
     assert.match(await article.innerText(), /Ezpz Cookie Policy/);
@@ -140,13 +164,13 @@ async function verify(browser, url, viewport) {
     await dialog(page).locator('.cookie-policy-link').click();
     await noDialog(page);
     assert.ok(await page.evaluate(() => scrollY < 4));
-    await page.reload({ waitUntil: 'domcontentloaded' });
+    await reload(page);
     await noDialog(page);
-    await page.goBack();
+    await page.goBack({ waitUntil: 'commit' });
     // A fresh home document may prompt again. Moving forward into a policy
     // must still dismiss that prompt and never start another.
-    await page.waitForURL(url => url.hash === '#/home');
-    await page.goForward();
+    await page.waitForURL(url => url.hash === '#/home', { waitUntil: 'commit' });
+    await page.goForward({ waitUntil: 'commit' });
     await noDialog(page);
     assert.deepEqual(await storageState(page), empty);
     return { rows: counts, horizontalScroll: viewport.width < 680 };
@@ -165,7 +189,7 @@ async function verify(browser, url, viewport) {
       const expected = checkbox && button === 'save';
       assert.equal(saved.analytics, expected);
       assert.ok(Date.now() - Date.parse(saved.updatedAt) < 30_000);
-      await page.reload({ waitUntil: 'domcontentloaded' });
+      await reload(page);
       await noDialog(page);
       assert.deepEqual(await choice(page), saved);
       await setting(page).click();

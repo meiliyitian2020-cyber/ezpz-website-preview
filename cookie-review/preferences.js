@@ -28,7 +28,8 @@ function openCookiePanel(inner){
 function showCookies(){
  cookiePromptShown=true;
  const t=data(),c=t.cookie,saved=readCookieChoice()||{};
- const expanded=$('#cookie-preferences .cookie-toggle')?.getAttribute('aria-expanded')==='true';
+ const current=$('#cookie-preferences .cookie-toggle');
+ const expanded=current?current.getAttribute('aria-expanded')==='true':!window.matchMedia('(max-width:680px)').matches;
  openCookiePanel(`
   <div class="dialog-title">
    <h2 id="cookie-heading"><button class="cookie-toggle" type="button" aria-expanded="${expanded}" aria-controls="cookie-details">${c.title}</button></h2>

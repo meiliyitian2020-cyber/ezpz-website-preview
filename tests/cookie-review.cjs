@@ -138,8 +138,16 @@ async function verify(browser, url, viewport) {
     await to();
     const panel = dialog(page);
     await panel.waitFor();
-    const bounds = await panel.boundingBox();
     const desktopPanel = viewport.width > 680;
+    const details = panel.locator('#cookie-details');
+    const toggle = panel.locator('.cookie-toggle');
+    assert.equal(await details.isVisible(), desktopPanel);
+    assert.equal(await toggle.getAttribute('aria-expanded'), String(desktopPanel));
+    await toggle.click();
+    assert.equal(await details.isVisible(), !desktopPanel);
+    if (!desktopPanel) await toggle.click();
+    assert.ok(await details.isHidden());
+    const bounds = await panel.boundingBox();
     const bottom = viewport.height - bounds.y - bounds.height;
     assert.ok(desktopPanel ? bounds.x === 16 && bottom >= 8 && bottom <= 14 : bounds.x === 0 && Math.abs(bottom) < 1);
     assert.ok(bounds.height < viewport.height / 3);
@@ -147,13 +155,6 @@ async function verify(browser, url, viewport) {
       const rect = await page.locator(selector).first().boundingBox();
       assert.ok(rect && rect.y + rect.height <= bounds.y, selector);
     }
-    const details = panel.locator('#cookie-details');
-    const toggle = panel.locator('.cookie-toggle');
-    assert.ok(await details.isHidden());
-    await toggle.click();
-    assert.ok(await details.isVisible());
-    await toggle.click();
-    assert.ok(await details.isHidden());
     assert.equal(await panel.getAttribute('aria-modal'), 'false');
     assert.equal(await page.locator('.dialog-backdrop').count(), 0);
     assert.equal(await page.evaluate(() => document.body.style.overflow), '');

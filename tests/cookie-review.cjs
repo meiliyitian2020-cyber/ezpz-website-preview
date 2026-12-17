@@ -139,9 +139,21 @@ async function verify(browser, url, viewport) {
     const panel = dialog(page);
     await panel.waitFor();
     const bounds = await panel.boundingBox();
-    const gap = viewport.width > 680 ? 24 : 0;
-    assert.ok(Math.abs(bounds.y + bounds.height + gap - viewport.height) < 1);
-    assert.ok(Math.abs(bounds.x - (gap || (viewport.width - bounds.width) / 2)) < 1);
+    const desktopPanel = viewport.width > 680;
+    const bottom = viewport.height - bounds.y - bounds.height;
+    assert.ok(desktopPanel ? bounds.x === 16 && bottom >= 8 && bottom <= 14 : bounds.x === 0 && Math.abs(bottom) < 1);
+    assert.ok(bounds.height < viewport.height / 3);
+    for (const selector of ['#hello h1', desktopPanel ? '#hello .more-downloads' : '#mobile-home-downloads .more-downloads']) {
+      const rect = await page.locator(selector).first().boundingBox();
+      assert.ok(rect && rect.y + rect.height <= bounds.y, selector);
+    }
+    const details = panel.locator('#cookie-details');
+    const toggle = panel.locator('.cookie-toggle');
+    assert.ok(await details.isHidden());
+    await toggle.click();
+    assert.ok(await details.isVisible());
+    await toggle.click();
+    assert.ok(await details.isHidden());
     assert.equal(await panel.getAttribute('aria-modal'), 'false');
     assert.equal(await page.locator('.dialog-backdrop').count(), 0);
     assert.equal(await page.evaluate(() => document.body.style.overflow), '');
@@ -152,7 +164,7 @@ async function verify(browser, url, viewport) {
     await panel.getByText('Your cookie preferences').waitFor();
     assert.ok(await page.locator('#analytics-choice').isChecked());
     await page.selectOption('#language', 'zh');
-    if (gap) {
+    if (desktopPanel) {
       await page.locator('.header-download').click();
       await page.locator('.dialog-backdrop').waitFor();
       await page.keyboard.press('Escape');

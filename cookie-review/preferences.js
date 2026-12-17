@@ -25,6 +25,33 @@ function openCookiePanel(inner){
  panel.innerHTML=inner;
  if(checked!==undefined)$('#analytics-choice',panel).checked=checked;
 }
+function showCookies(){
+ cookiePromptShown=true;
+ const t=data(),c=t.cookie,saved=readCookieChoice()||{};
+ const expanded=$('#cookie-preferences .cookie-toggle')?.getAttribute('aria-expanded')==='true';
+ openCookiePanel(`
+  <div class="dialog-title">
+   <h2 id="cookie-heading"><button class="cookie-toggle" type="button" aria-expanded="${expanded}" aria-controls="cookie-details">${c.title}</button></h2>
+   <label><input id="analytics-choice" type="checkbox" aria-describedby="analytics-info" ${saved.analytics?'checked':''}>${c.analytics}</label>
+   ${closeButton()}
+  </div>
+  <p>${cookieIntro(t)}</p>
+  <div id="cookie-details" ${expanded?'':'hidden'}>
+   <div class="cookie-option"><div><strong>${c.essential}</strong><p>${c.essentialText}</p></div><small>${c.always}</small></div>
+   <p id="analytics-info"><strong>${c.analytics}</strong> ${c.analyticsText}</p>
+   <p>${c.note}</p>
+  </div>
+  <div class="modal-actions cookie-actions">
+   <button class="button" type="button" data-action="cookie-reject">${c.reject}</button>
+   <button class="button" type="button" data-action="cookie-save">${c.save}</button>
+  </div>`);
+ const toggle=$('#cookie-preferences .cookie-toggle');
+ toggle.onclick=()=>{
+  const details=$('#cookie-details');
+  details.hidden=!details.hidden;
+  toggle.setAttribute('aria-expanded',String(!details.hidden));
+ };
+}
 function maybePromptCookies(){
  const panel=$('#cookie-preferences');
  if(activePage.startsWith('policy/')||activePage==='law-enforcement'){

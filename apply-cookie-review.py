@@ -92,12 +92,8 @@ def apply_cookie_review(page):
     # The reference has no analytics or advertising service connected, as is
     # also the case for Ezpz. The checkbox records only the user's preference.
     state = state[:state.index("function maybePromptCookies()")] + (SOURCES / "preferences.js").read_text(encoding="utf-8")
-    dialog = reference["dialog"].replace("openDialog(", "openCookiePanel(").replace("dialog-heading", "cookie-heading")
-    start = dialog.index("${c.intro}")
-    end = dialog.index("</p>", start)
-    dialog = dialog[:start] + "${cookieIntro(t)}" + dialog[end:]
     reader = (SOURCES / "policy-reader.js").read_text(encoding="utf-8")
-    page = replace_once(page, single(page, r"^function showCookies\(\).*$"), state + reader + dialog)
+    page = replace_once(page, single(page, r"^function showCookies\(\).*$"), state + reader)
     page = replace_once(page, single(page, r"^ if\(action==='cookie-save'.*$"), reference["choices"].replace("closeDialog();", "closeCookiePanel();"))
     page = replace_once(page, " if(action==='cookies'){showCookies();return;}", """ if(action==='cookies'){
   const trigger=event.target.closest('[data-action="cookies"]');

@@ -1,0 +1,8 @@
+#cookie-preferences{position:fixed;z-index:80;left:24px;bottom:24px;margin:0;overscroll-behavior:contain;max-height:min(85dvh,100dvh - 48px)}
+.mobile-menu-open #cookie-preferences,#dialog-root:not(:empty)~#cookie-preferences{display:none}
+@media(max-width:680px){
+ #cookie-preferences{left:0;right:0;margin-inline:auto;width:min(520px,100%);bottom:env(safe-area-inset-bottom,0px);max-height:min(85dvh,100dvh - 104px - env(safe-area-inset-bottom,0px))}
+}
+/* Only the separate policy reader keeps its original modal backdrop. */
+body:has(.cookie-reader[open]){overflow:hidden}
+.cookie-reader::backdrop{background:#291f184d;backdrop-filter:blur(4px)}

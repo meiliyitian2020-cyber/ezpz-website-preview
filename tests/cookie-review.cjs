@@ -36,7 +36,7 @@ async function storageState(page) {
 }
 
 const empty = { local: [], session: [], indexedDB: [], cookies: [] };
-const dialog = page => page.locator('#dialog-root [role=dialog]');
+const dialog = page => page.locator('#cookie-preferences');
 const setting = page => page.locator('#site-footer [data-action=cookies]:visible');
 const choice = page => page.evaluate(key => JSON.parse(localStorage.getItem(key)), KEY);
 const action = (page, name) => dialog(page).locator(`[data-action=cookie-${name}]`);
@@ -126,10 +126,52 @@ async function verify(browser, url, viewport) {
     await page.keyboard.press('Escape');
     await noDialog(page);
     await setting(page).click();
-    await page.locator('.dialog-backdrop').click({ position: { x: 2, y: 2 } });
+    await page.mouse.click(2,2);
+    assert.ok(await dialog(page).isVisible());
+    await dialog(page).locator('[data-action=close-dialog]').click();
     await noDialog(page);
     assert.deepEqual(await storageState(page), empty);
     return { before, after };
+  });
+
+  await scenario('non-modal preferences stay fixed while browsing', async (page, to) => {
+    await to();
+    const panel = dialog(page);
+    await panel.waitFor();
+    const bounds = await panel.boundingBox();
+    const gap = viewport.width > 680 ? 24 : 0;
+    assert.ok(Math.abs(bounds.y + bounds.height + gap - viewport.height) < 1);
+    assert.ok(Math.abs(bounds.x - (gap || (viewport.width - bounds.width) / 2)) < 1);
+    assert.equal(await panel.getAttribute('aria-modal'), 'false');
+    assert.equal(await page.locator('.dialog-backdrop').count(), 0);
+    assert.equal(await page.evaluate(() => document.body.style.overflow), '');
+    await page.locator('#analytics-choice').check();
+    await page.locator('.screen-nav [data-slide="1"]').click();
+    assert.equal(await page.locator('.home-stage').getAttribute('data-screen'), '1');
+    await page.selectOption('#language', 'en');
+    await panel.getByText('Your cookie preferences').waitFor();
+    assert.ok(await page.locator('#analytics-choice').isChecked());
+    await page.selectOption('#language', 'zh');
+    if (gap) {
+      await page.locator('.header-download').click();
+      await page.locator('.dialog-backdrop').waitFor();
+      await page.keyboard.press('Escape');
+      await panel.waitFor();
+      await page.locator('.desktop-nav a[href="#/about"]').click();
+    } else {
+      await page.locator('#menu-toggle').click();
+      await page.locator('#mobile-nav a[href="#/about"]').first().click();
+    }
+    await page.locator('.about-grid').waitFor();
+    await panel.waitFor();
+    await page.mouse.move(viewport.width - 12, 160);
+    await page.mouse.wheel(0, 450);
+    await page.waitForFunction(() => scrollY > 50);
+    assert.deepEqual(await panel.boundingBox(), bounds);
+    assert.ok(await page.locator('#analytics-choice').isChecked());
+    assert.equal(await choice(page), null);
+    await page.keyboard.press('Escape');
+    await noDialog(page);
   });
 
   await scenario('policy from dialog without consent', async (page, to) => {

@@ -415,6 +415,14 @@ body:not(.home-mode) .download-band .more-downloads{color:var(--green)}
  .modal-shell:has(.cookie-policy-link){padding:18px;max-height:calc(100dvh - 28px)}
  .modal-shell:has(.cookie-policy-link) .dialog-title{gap:10px}
 }
+#cookie-preferences{position:fixed;z-index:80;left:24px;bottom:24px;margin:0;overscroll-behavior:contain;max-height:min(85dvh,100dvh - 48px)}
+.mobile-menu-open #cookie-preferences,#dialog-root:not(:empty)~#cookie-preferences{display:none}
+@media(max-width:680px){
+ #cookie-preferences{left:0;right:0;margin-inline:auto;width:min(520px,100%);bottom:env(safe-area-inset-bottom,0px);max-height:min(85dvh,100dvh - 104px - env(safe-area-inset-bottom,0px))}
+}
+/* Only the separate policy reader keeps its original modal backdrop. */
+body:has(.cookie-reader[open]){overflow:hidden}
+.cookie-reader::backdrop{background:#291f184d;backdrop-filter:blur(4px)}
 @media(min-width:681px) and (max-width:900px){
  .home-mode:is(:lang(en),:lang(id)) .header-inner{--nav-gap:clamp(10px,10vw - 65px,18px);gap:var(--nav-gap)}
  .home-mode:is(:lang(en),:lang(id)) .desktop-nav{gap:min(16px,var(--nav-gap))}
@@ -2029,10 +2037,50 @@ function readCookieChoice(now=Date.now()){
   return choice;
  }catch{return null;}
 }
+// Preferences float independently so browsing and the site's modal dialogs still work.
+let cookieOpener=null;
+function closeCookiePanel(){
+ const panel=$('#cookie-preferences');
+ if(!panel)return;
+ const restore=panel.contains(document.activeElement);
+ panel.remove();
+ if(restore&&cookieOpener?.isConnected)cookieOpener.focus({preventScroll:true});
+ cookieOpener=null;
+}
+function openCookiePanel(inner){
+ let panel=$('#cookie-preferences');
+ const checked=panel?.querySelector('#analytics-choice')?.checked;
+ if(!panel){
+  panel=document.createElement('section');
+  panel.id='cookie-preferences';
+  panel.className='modal-shell';
+  panel.setAttribute('role','dialog');
+  panel.setAttribute('aria-modal','false');
+  panel.setAttribute('aria-labelledby','cookie-heading');
+  panel.tabIndex=-1;
+  document.body.append(panel);
+ }
+ panel.lang=document.documentElement.lang;
+ panel.innerHTML=inner;
+ if(checked!==undefined)$('#analytics-choice',panel).checked=checked;
+}
 function maybePromptCookies(){
- if(activePage.startsWith('policy/')||activePage==='law-enforcement')return;
+ const panel=$('#cookie-preferences');
+ if(activePage.startsWith('policy/')||activePage==='law-enforcement'){
+  closeCookiePanel();
+  return;
+ }
+ if(panel){
+  if(panel.lang!==document.documentElement.lang)showCookies();
+  return;
+ }
  if(!cookiePromptShown&&!readCookieChoice()&&!$('#dialog-root').firstElementChild)showCookies();
 }
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&!event.defaultPrevented&&!$('#dialog-root').firstElementChild&&!document.body.classList.contains('mobile-menu-open')){
+  closeCookiePanel();
+ }
+});
 function cookieIntro(t){
  const [before,after]=t.cookie.intro.split('{policy}');
  const title=lang==='zh'?'《'+t.footer.cookies+'》':t.footer.cookies;
@@ -2065,10 +2113,14 @@ function showCookiePolicy(trigger){
  reader.showModal();
  preferences.hidden=true;
 }
-function showCookies(){cookiePromptShown=true;const t=data(),c=t.cookie,saved=readCookieChoice()||{};openDialog(`<div class="dialog-title"><h2 id="dialog-heading">${c.title}</h2>${closeButton()}</div><p>${cookieIntro(t)}</p><div class="cookie-option"><div><strong>${c.essential}</strong><p>${c.essentialText}</p></div><small>${c.always}</small></div><label class="cookie-option"><div><strong>${c.analytics}</strong><p>${c.analyticsText}</p></div><input id="analytics-choice" type="checkbox" ${saved.analytics?'checked':''}></label><p class="modal-note">${c.note}</p><div class="modal-actions cookie-actions"><button class="button" type="button" data-action="cookie-reject">${c.reject}</button><button class="button" type="button" data-action="cookie-save">${c.save}</button></div>`);}
+function showCookies(){cookiePromptShown=true;const t=data(),c=t.cookie,saved=readCookieChoice()||{};openCookiePanel(`<div class="dialog-title"><h2 id="cookie-heading">${c.title}</h2>${closeButton()}</div><p>${cookieIntro(t)}</p><div class="cookie-option"><div><strong>${c.essential}</strong><p>${c.essentialText}</p></div><small>${c.always}</small></div><label class="cookie-option"><div><strong>${c.analytics}</strong><p>${c.analyticsText}</p></div><input id="analytics-choice" type="checkbox" ${saved.analytics?'checked':''}></label><p class="modal-note">${c.note}</p><div class="modal-actions cookie-actions"><button class="button" type="button" data-action="cookie-reject">${c.reject}</button><button class="button" type="button" data-action="cookie-save">${c.save}</button></div>`);}
 document.addEventListener('change',event=>{if(event.target.id==='language'){lang=event.target.value;storage.set('ezpz-preview-language',lang);render();}});
 document.addEventListener('input',event=>{if(event.target.id==='faq-search'){searchQuery=event.target.value;renderFaq();}});
 document.addEventListener('click',event=>{
+ if(event.target.closest('#cookie-preferences [data-action="close-dialog"]')){
+  closeCookiePanel();
+  return;
+ }
  const cookiePolicyLink=event.target.closest('.cookie-policy-link');
  if(cookiePolicyLink){
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
@@ -2088,8 +2140,15 @@ document.addEventListener('click',event=>{
  if(action==='more-downloads'){showMoreDownloads(event.target.closest('[data-action=more-downloads]'));return;}
  if(action==='preview-download'){const key=event.target.closest('[data-channel]').dataset.channel;const destination=LINKS[key];if(destination){window.open(destination,'_blank','noopener,noreferrer');}else{toast(PRODUCT_COPY[lang].pending);}return;}
  if(action==='close-dialog'||(action==='backdrop'&&event.target.classList.contains('dialog-backdrop'))){closeDialog();return;}
- if(action==='cookies'){showCookies();return;}
- if(action==='cookie-save'||action==='cookie-reject'){storage.set(cookieChoiceKey,JSON.stringify({analytics:action==='cookie-save'&&$('#analytics-choice').checked,updatedAt:new Date().toISOString()}));closeDialog();toast(data().cookie.saved);return;}
+ if(action==='cookies'){
+  const trigger=event.target.closest('[data-action="cookies"]');
+  setMobileMenu(false);
+  cookieOpener=trigger.closest('#mobile-nav')?$('#menu-toggle'):trigger;
+  showCookies();
+  $('#cookie-preferences').focus({preventScroll:true});
+  return;
+ }
+ if(action==='cookie-save'||action==='cookie-reject'){storage.set(cookieChoiceKey,JSON.stringify({analytics:action==='cookie-save'&&$('#analytics-choice').checked,updatedAt:new Date().toISOString()}));closeCookiePanel();toast(data().cookie.saved);return;}
  if(event.target.closest('#form-again')){render();return;}
  if(event.target.closest('#mobile-nav a'))setMobileMenu(false);
 });

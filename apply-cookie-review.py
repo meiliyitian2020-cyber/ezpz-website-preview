@@ -91,13 +91,22 @@ def apply_cookie_review(page):
     state = reference["states"].replace("infriends-preview-cookies", KEY)
     # The reference has no analytics or advertising service connected, as is
     # also the case for Ezpz. The checkbox records only the user's preference.
-    dialog = reference["dialog"]
+    state = state[:state.index("function maybePromptCookies()")] + (SOURCES / "preferences.js").read_text(encoding="utf-8")
+    dialog = reference["dialog"].replace("openDialog(", "openCookiePanel(").replace("dialog-heading", "cookie-heading")
     start = dialog.index("${c.intro}")
     end = dialog.index("</p>", start)
     dialog = dialog[:start] + "${cookieIntro(t)}" + dialog[end:]
     reader = (SOURCES / "policy-reader.js").read_text(encoding="utf-8")
     page = replace_once(page, single(page, r"^function showCookies\(\).*$"), state + reader + dialog)
-    page = replace_once(page, single(page, r"^ if\(action==='cookie-save'.*$"), reference["choices"])
+    page = replace_once(page, single(page, r"^ if\(action==='cookie-save'.*$"), reference["choices"].replace("closeDialog();", "closeCookiePanel();"))
+    page = replace_once(page, " if(action==='cookies'){showCookies();return;}", """ if(action==='cookies'){
+  const trigger=event.target.closest('[data-action="cookies"]');
+  setMobileMenu(false);
+  cookieOpener=trigger.closest('#mobile-nav')?$('#menu-toggle'):trigger;
+  showCookies();
+  $('#cookie-preferences').focus({preventScroll:true});
+  return;
+ }""")
     focus = "    if(previous&&previous!==route)$('#main-content').focus({preventScroll:true});"
     page = replace_once(page, focus, focus + "\n    maybePromptCookies();")
     # Ezpz hides its compact legal footer on mobile home. Keep the Cookie
@@ -107,7 +116,11 @@ def apply_cookie_review(page):
     page = replace_once(page, mobile_footer, mobile_footer[:-6] + mobile_settings + "</div>")
     # Keep the underlying settings form, including any unsaved checkbox state.
     click = "document.addEventListener('click',event=>{\n"
-    page = replace_once(page, click, click + """ const cookiePolicyLink=event.target.closest('.cookie-policy-link');
+    page = replace_once(page, click, click + """ if(event.target.closest('#cookie-preferences [data-action="close-dialog"]')){
+  closeCookiePanel();
+  return;
+ }
+ const cookiePolicyLink=event.target.closest('.cookie-policy-link');
  if(cookiePolicyLink){
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
@@ -126,6 +139,7 @@ def apply_cookie_review(page):
 }
 """
     css += (SOURCES / "policy-reader.css").read_text(encoding="utf-8")
+    css += (SOURCES / "preferences.css").read_text(encoding="utf-8")
     page = page.replace("</style>", "\n" + css + "</style>", 1)
     return page
 
